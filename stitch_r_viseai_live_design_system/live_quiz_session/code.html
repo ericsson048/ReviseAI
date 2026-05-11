@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#00566a",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#47d6ff",
+                    "tertiary": "#00312c",
+                    "on-primary-fixed-variant": "#1c4d52",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "primary-fixed": "#bbebf1",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#002023",
+                    "on-tertiary-fixed": "#00201d",
+                    "outline": "#707979",
+                    "on-primary-container": "#85b4ba",
+                    "surface-tint": "#37656b",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-fixed": "#b6ebff",
+                    "on-tertiary-fixed-variant": "#005049",
+                    "on-background": "#0b1c30",
+                    "on-secondary-fixed-variant": "#004e60",
+                    "tertiary-fixed-dim": "#3adccc",
+                    "on-secondary-fixed": "#001f28",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-container": "#00c1b2",
+                    "surface": "#f8f9ff",
+                    "outline-variant": "#c0c8c9",
+                    "primary-container": "#14474c",
+                    "surface-container": "#e5eeff",
+                    "primary": "#003034",
+                    "inverse-primary": "#9fcfd4",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-container": "#00d2ff",
+                    "tertiary-container": "#004943",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#9fcfd4",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "h2": ["Lexend"],
+                    "h1": ["Lexend"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "h3": ["Lexend"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        .answer-card-shadow {
+            box-shadow: 0 4px 0 0 rgba(0,0,0,0.1);
+        }
+        .answer-card-active:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 0 rgba(0,0,0,0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar Shell -->
+<header class="sticky top-0 w-full z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+<div class="flex justify-between items-center px-5 h-16 w-full max-w-screen-md mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border-2 border-secondary-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A close-up professional headshot of a friendly young male student with a bright smile, set against a soft-focus academic library background. The lighting is warm and natural, following a high-end light-mode aesthetic. The composition is clean and modern, perfectly fitting the sophisticated gamification style of a premium educational application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAICLtb242UjxVsU3SGoWizTJtdr8Kl3_4MWnj1yr6UjroXkmRyzQMMirO_vYYDEkh3u9uSNe6dObCHPJev0D41dE8wBMbTar07PGCdTMw35BDQf-t_RiTakPbSNb26QCJHCrr_mttcmXzaLve_YzvCTVUI423MB0TWdGnSxm9e_txCi0R-ny2-A8I2V2TZK6HfSLFI_ASWU-X4LHdgYWx9mSQcY-Mbh5lfKiZqLjFLemh2VUDsx34dZ_hi0kMHcZ2AjyuTRlG1TcQ"/>
+</div>
+<div class="flex flex-col">
+<span class="text-caption text-on-surface-variant font-medium">Rank #12</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<h1 class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-blue-500 font-h1">RéviseAI Live</h1>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-screen-md mx-auto px-container-margin py-lg flex flex-col gap-xl">
+<!-- Live Status & Timer Section -->
+<section class="flex flex-col gap-md">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</span>
+<span class="font-h2 text-secondary text-sm tracking-widest font-bold">LIVE SESSION</span>
+</div>
+<span class="text-on-surface-variant font-label-md">Question 8 of 15</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-highest px-4 py-2 rounded-2xl border-b-4 border-surface-container-high">
+<span class="material-symbols-outlined text-secondary text-[28px]">schedule</span>
+<span class="font-h1 text-secondary text-2xl tabular-nums">0:12</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary-container to-secondary w-[53%] rounded-full transition-all duration-500"></div>
+</div>
+</section>
+<!-- Question Canvas -->
+<section class="bg-surface-container-lowest rounded-[32px] p-xl shadow-[0_8px_16px_rgba(20,71,76,0.05)] border border-surface-container/50">
+<h2 class="font-h2 text-on-surface text-center mb-lg leading-snug">
+                Which of the following neural network architectures is primarily used for processing sequential data like text or speech?
+            </h2>
+<div class="w-full h-48 rounded-2xl bg-surface-container-low overflow-hidden border border-surface-container relative">
+<img class="w-full h-full object-cover opacity-80" data-alt="A sophisticated 3D visualization of a neural network with glowing nodes and intricate interconnected fiber-optic lines. The scene is rendered in a clean, minimalist style with a palette of deep teal, electric blue, and crisp white. High-key lighting highlights the futuristic technological theme, maintaining a focused yet high-energy educational mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqbBhaBks6fnMR4eLqDW_7z45GObZGrv6W0yRFtmpnivRMLD-x8xk77g7WXBMjPZxn0c-Uqcrk82fHU6xcNDvDvEYdkoDt_6rIqul3I25LrwnHeSndIwWgMuGu_Az1A3IWuZGXKWAW6VvnzaoP8izacqCG0Lr7CAUMUq1589cVo3_dGt8GlM2LGp-1TPKzRKNB1t-JzxcUN7qquOU6KkkItiKVESWD4U8laiZHyBmB4U9fdJaKcgkvn7J57cQAWH_0wElDHQOSUjE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+</div>
+</section>
+<!-- Answers Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-md pb-xl">
+<!-- Answer A -->
+<button class="answer-card-active answer-card-shadow group relative flex items-center p-md gap-lg bg-surface-container-lowest rounded-3xl border-2 border-surface-container hover:border-secondary-container transition-all text-left">
+<div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-2xl bg-surface-container text-on-surface-variant font-h3 group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">A</div>
+<p class="font-body-md font-semibold text-on-surface">Convolutional Neural Networks (CNN)</p>
+</button>
+<!-- Answer B -->
+<button class="answer-card-active answer-card-shadow group relative flex items-center p-md gap-lg bg-surface-container-lowest rounded-3xl border-2 border-surface-container hover:border-secondary-container transition-all text-left">
+<div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-2xl bg-surface-container text-on-surface-variant font-h3 group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">B</div>
+<p class="font-body-md font-semibold text-on-surface">Recurrent Neural Networks (RNN)</p>
+</button>
+<!-- Answer C -->
+<button class="answer-card-active answer-card-shadow group relative flex items-center p-md gap-lg bg-surface-container-lowest rounded-3xl border-2 border-surface-container hover:border-secondary-container transition-all text-left">
+<div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-2xl bg-surface-container text-on-surface-variant font-h3 group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">C</div>
+<p class="font-body-md font-semibold text-on-surface">Generative Adversarial Networks (GAN)</p>
+</button>
+<!-- Answer D -->
+<button class="answer-card-active answer-card-shadow group relative flex items-center p-md gap-lg bg-surface-container-lowest rounded-3xl border-2 border-surface-container hover:border-secondary-container transition-all text-left">
+<div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-2xl bg-surface-container text-on-surface-variant font-h3 group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">D</div>
+<p class="font-body-md font-semibold text-on-surface">Radial Basis Function Networks (RBFN)</p>
+</button>
+</section>
+<!-- Leaderboard Snippet -->
+<section class="bg-primary-container rounded-[24px] p-lg text-on-primary-container mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-h3 text-on-primary">Current Leaderboard</h3>
+<span class="text-caption text-secondary-fixed-dim font-bold tracking-widest uppercase">Live Pulse</span>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-sm bg-white/5 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="font-bold text-secondary-fixed-dim w-4 text-center">1</span>
+<div class="w-8 h-8 rounded-full bg-slate-300 overflow-hidden">
+<img alt="Sarah" class="w-full h-full object-cover" data-alt="A detailed digital avatar portrait of a young professional woman with a confident expression. The lighting is soft and high-key, highlighting a clean, sophisticated modern aesthetic that blends seamlessly into a premium light-mode educational UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa9R_B06xlz-H8kWiS4XXtGen2w6rtOGF7uFuvQaL9yOebQP1A0p9t45_b5ac8fg7DxjDmKYfhlEhAk_1y04PkwxptFOQkMNvnCGBh4MFfS-wH420yyliy64A6vGZ0pPm3_hf1FbDKM2Ibl-UTVoxfj3h-QY40zmR5YQxDI3fysha0naIpziH-eIOsMleDmjLKFNlmUEzQ4Fz_MPkz9rSOiXskl6fpwUDIG9QytvT2ag5Zdt3hXRT7UQT_FX1auib4KmxjRch6IFA"/>
+</div>
+<span class="font-label-md text-white">Sarah K.</span>
+</div>
+<span class="font-h3 text-secondary-container">2,840 pts</span>
+</div>
+<!-- Highlighted User -->
+<div class="flex items-center justify-between p-sm bg-secondary-container/20 border border-secondary-container/30 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="font-bold text-secondary-container w-4 text-center">12</span>
+<div class="w-8 h-8 rounded-full bg-slate-300 overflow-hidden border border-secondary-container">
+<img alt="You" class="w-full h-full object-cover" data-alt="Close up professional headshot of a friendly male student, used as a recurring avatar to maintain identity consistency across the user interface elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnAcDYlhzxm-r2SjzZXWO8wpgeXgNALi37ZHbl62ZfCuF45jxsMmOdS3RWkZg5haa4iJe5t51xFU8uIHmu_K8YD-oIU92iltAlvE4sl9qJO2g-cgLtdZRoIgocFA1X_4b8tSaQoL0bvSX59J1BG1hJClHZ6bD5S8PnNi1ISnI4lZbqRdm7GrgT7szZoxB12Lur_7oTpdHfDS52gxKohVmvj8QmXZhZy1ydpjsVi7NiVdI6Gl6b9yltKSsLO7aANAL_k_n6B3FoQXA"/>
+</div>
+<span class="font-label-md text-white">You (Alex)</span>
+</div>
+<span class="font-h3 text-secondary-container">2,150 pts</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0_-4px_12px_rgba(20,71,76,0.05)]">
+<div class="flex justify-around items-center px-4 pb-safe h-16 w-full max-w-screen-md mx-auto">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-300 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 scale-95 transition-transform duration-150 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sensors</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Tutor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

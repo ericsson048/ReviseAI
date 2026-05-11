@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#00566a",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#47d6ff",
+                    "tertiary": "#00312c",
+                    "on-primary-fixed-variant": "#1c4d52",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "primary-fixed": "#bbebf1",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#002023",
+                    "on-tertiary-fixed": "#00201d",
+                    "outline": "#707979",
+                    "on-primary-container": "#85b4ba",
+                    "surface-tint": "#37656b",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-fixed": "#b6ebff",
+                    "on-tertiary-fixed-variant": "#005049",
+                    "on-background": "#0b1c30",
+                    "on-secondary-fixed-variant": "#004e60",
+                    "tertiary-fixed-dim": "#3adccc",
+                    "on-secondary-fixed": "#001f28",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-container": "#00c1b2",
+                    "surface": "#f8f9ff",
+                    "outline-variant": "#c0c8c9",
+                    "primary-container": "#14474c",
+                    "surface-container": "#e5eeff",
+                    "primary": "#003034",
+                    "inverse-primary": "#9fcfd4",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-container": "#00d2ff",
+                    "tertiary-container": "#004943",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#9fcfd4",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "h2": ["Lexend"],
+                    "h1": ["Lexend"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "h3": ["Lexend"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chat-bubble-ai {
+            border-radius: 20px 20px 20px 4px;
+        }
+        .chat-bubble-user {
+            border-radius: 20px 20px 4px 20px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md">
+<div class="flex justify-between items-center px-5 h-16 w-full max-w-screen-md mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container-high">
+<img alt="AI Tutor Avatar" class="w-full h-full object-cover" data-alt="A futuristic and friendly 3D rendered AI assistant character with glowing teal accents and a sleek, minimalist robotic design. The character is set against a clean, soft-blue background that reflects the high-end educational brand. The lighting is bright and professional, emphasizing a modern light-mode aesthetic with a sophisticated and encouraging personality for a student-focused learning platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP27L6byX57sOD72G960v-JjwSsV-0HQMVE-Y_Wb_A1hhpTDcR9XUgiiKZyima1E93_rAm0TJxib1KBwArtfJcJFUusC-4Xkj8Gp0aM2UwbAjSpbzenGwUxL6a6S7uIjW04akDzINapoOZ8ot2nn97Xu4fnmEizQ1nesHCp75jjyfcbbVX1g0eJ4rm_zhlwmCd0lP96ZPj6cDdcW7L6Hw7lO5PRv3aDBXJkb-qZ_1t3AnU51cbtJJWpdnOpGnBhmnq7T1q2katM0c"/>
+</div>
+<div>
+<h1 class="font-lexend text-lg font-semibold text-teal-900 leading-tight">AI Tutor</h1>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+<span class="font-lexend text-[10px] font-bold text-teal-600 uppercase tracking-wider">Live</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-slate-600 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas: Chat Conversation -->
+<main class="flex-grow flex flex-col w-full max-w-screen-md mx-auto px-container-margin pb-32">
+<!-- Conversation Container -->
+<div class="flex flex-col gap-lg py-lg">
+<!-- System Timestamp -->
+<div class="flex justify-center">
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full font-caption text-caption">Today, 10:45 AM</span>
+</div>
+<!-- AI Message Bubble -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="bg-white chat-bubble-ai p-4 shadow-[0_4px_12px_rgba(20,71,76,0.05)] border border-slate-100">
+<p class="font-body-md text-on-background">Bonjour! I'm your RéviseAI Live tutor. Are you ready to dive into today's session on "La Révolution Française"? 🇫🇷</p>
+</div>
+<span class="mt-1 ml-2 font-caption text-[10px] text-slate-400">AI Tutor • 10:46 AM</span>
+</div>
+<!-- User Message Bubble -->
+<div class="flex flex-col items-end self-end max-w-[85%]">
+<div class="bg-primary-container chat-bubble-user p-4 shadow-[0_4px_12px_rgba(0,103,127,0.1)]">
+<p class="font-body-md text-on-primary">Yes! I specifically wanted to focus on the storming of the Bastille and its significance. Can we start there?</p>
+</div>
+<span class="mt-1 mr-2 font-caption text-[10px] text-slate-400">You • 10:47 AM</span>
+</div>
+<!-- AI Detailed Context Card -->
+<div class="flex flex-col items-start max-w-[90%]">
+<div class="bg-white chat-bubble-ai p-4 shadow-[0_4px_12px_rgba(20,71,76,0.05)] border border-slate-100">
+<p class="font-body-md text-on-background mb-3">Excellent choice. The storming of the Bastille (July 14, 1789) wasn't just about a prison; it was a powerful symbol of the people's triumph over tyranny.</p>
+<div class="rounded-xl overflow-hidden mb-3">
+<img alt="Historical Context" class="w-full aspect-video object-cover" data-alt="A stylized, modern digital illustration of the Bastille fortress in 18th century Paris, rendered in a sophisticated educational style. The art uses a palette of soft teal, slate blue, and warm ivory, avoiding literal grit for a clean, focus-driven academic aesthetic. Soft glows and ambient lighting highlight the architectural structure, making it look like a high-end digital textbook graphic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIGV-wncBTvOTu-OJdsqrFXzD1kwRc0i7I6NlZ6nj34dgpBH94Z0yjoP6b3HuwL1ECvrnnMlpp7MFoguAys60CRAmwkuRNZqUNFigG8yjwt43QHS5SEc5fDfO27p-0L8UdUVv87kwD1FQl36HDDAcT1vDgtDoabrvyTQ41Cu6RPPCEpiAOzJZK84cH7XDKfHrI1cmW-hJNWuYI7KiIm-YNKHfKSRL5SfLSihyqdk62RuIyHSAPCOW9zzGp9wU7hjVsdd8AapTNF8M"/>
+</div>
+<p class="font-body-md text-on-background">Would you like to try a quick quiz question to test your knowledge on why this specific building was targeted?</p>
+</div>
+<div class="flex gap-2 mt-3 flex-wrap">
+<button class="bg-teal-50 text-teal-700 border border-teal-100 px-4 py-2 rounded-full font-label-md text-sm hover:bg-teal-100 transition-colors">Yes, let's quiz!</button>
+<button class="bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full font-label-md text-sm hover:bg-slate-50 transition-colors">Tell me more first</button>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end self-end max-w-[85%]">
+<div class="bg-primary-container chat-bubble-user p-4 shadow-[0_4px_12px_rgba(0,103,127,0.1)]">
+<p class="font-body-md text-on-primary">Let's do the quiz!</p>
+</div>
+<span class="mt-1 mr-2 font-caption text-[10px] text-slate-400">You • 10:49 AM</span>
+</div>
+<!-- AI Quiz Card -->
+<div class="flex flex-col items-start w-full">
+<div class="bg-white chat-bubble-ai p-5 shadow-[0_8px_16px_rgba(20,71,76,0.08)] border-2 border-teal-50 w-full max-w-[90%]">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-teal-600" data-icon="quiz">quiz</span>
+<span class="font-label-md text-teal-900">Concept Check</span>
+</div>
+<p class="font-h3 text-h3 text-on-background mb-4">Apart from its symbolic value, what practical resource were the revolutionaries seeking inside the Bastille?</p>
+<div class="flex flex-col gap-3">
+<button class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-100 hover:border-teal-500 hover:bg-teal-50/30 text-left transition-all">
+<span class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 font-bold">A</span>
+<span class="font-body-md text-on-background">Food supplies and grain</span>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-xl border-b-[3px] border-slate-200 border-x border-t border-slate-100 hover:border-teal-500 hover:bg-teal-50/30 text-left transition-all">
+<span class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 font-bold">B</span>
+<span class="font-body-md text-on-background">Gunpowder and ammunition</span>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-100 hover:border-teal-500 hover:bg-teal-50/30 text-left transition-all">
+<span class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 font-bold">C</span>
+<span class="font-body-md text-on-background">Political prisoners' records</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Input Area (Sleek Floating Input) -->
+<div class="fixed bottom-16 md:bottom-20 left-0 w-full px-container-margin pb-lg z-40">
+<div class="max-w-screen-md mx-auto relative flex items-center gap-2">
+<div class="flex-grow flex items-center bg-white/95 backdrop-blur-lg rounded-2xl p-2 shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-slate-200">
+<button class="p-2 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<input class="flex-grow bg-transparent border-none focus:ring-0 font-body-md text-on-background px-2 py-2" placeholder="Ask your AI Tutor anything..." type="text"/>
+<button class="p-2 text-slate-400 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+</div>
+<button class="w-12 h-12 bg-gradient-to-br from-teal-500 to-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-teal-500/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/80 backdrop-blur-md border-t border-slate-100">
+<div class="flex justify-around items-center px-4 pb-safe h-16 w-full max-w-screen-md mx-auto">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-slate-400 hover:text-teal-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Home</span>
+</button>
+<!-- Library -->
+<button class="flex flex-col items-center justify-center text-slate-400 hover:text-teal-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Library</span>
+</button>
+<!-- Live -->
+<button class="flex flex-col items-center justify-center text-slate-400 hover:text-teal-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Live</span>
+</button>
+<!-- Tutor (ACTIVE) -->
+<button class="flex flex-col items-center justify-center text-teal-600 bg-teal-50/50 rounded-xl px-3 py-1">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Tutor</span>
+</button>
+<!-- Profile -->
+<button class="flex flex-col items-center justify-center text-slate-400 hover:text-teal-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Profile</span>
+</button>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Join Quiz - RéviseAI Live</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#00566a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#47d6ff",
+                        "tertiary": "#00312c",
+                        "on-primary-fixed-variant": "#1c4d52",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed": "#bbebf1",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#002023",
+                        "on-tertiary-fixed": "#00201d",
+                        "outline": "#707979",
+                        "on-primary-container": "#85b4ba",
+                        "surface-tint": "#37656b",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed": "#61f9e9",
+                        "on-surface-variant": "#404849",
+                        "secondary": "#00677f",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#0b1c30",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#b6ebff",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004e60",
+                        "tertiary-fixed-dim": "#3adccc",
+                        "on-secondary-fixed": "#001f28",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#00c1b2",
+                        "surface": "#f8f9ff",
+                        "outline-variant": "#c0c8c9",
+                        "primary-container": "#14474c",
+                        "surface-container": "#e5eeff",
+                        "primary": "#003034",
+                        "inverse-primary": "#9fcfd4",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-container": "#00d2ff",
+                        "tertiary-container": "#004943",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#9fcfd4",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Lexend"],
+                        "h1": ["Lexend"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "h3": ["Lexend"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .squishy-shadow {
+            shadow: 0 4px 12px rgba(20, 71, 76, 0.05);
+        }
+        .active-pill {
+            box-shadow: 0 8px 16px rgba(20, 71, 76, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col items-center">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+<div class="flex justify-between items-center px-5 h-16 w-full max-w-screen-md mx-auto">
+<div class="flex items-center gap-base">
+<span class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-blue-500 font-h1">RéviseAI Live</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-slate-600 dark:text-slate-400 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-surface-container">
+<img alt="User" data-alt="A professional and friendly close-up portrait of a young adult student smiling warmly against a soft-focus library background. The lighting is bright and natural, reflecting a clean light-mode aesthetic. The composition is tight and centered, emphasizing a clean-cut and approachable appearance suitable for a premium educational platform avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD369m2VkHqkrltEiQPsmjGY56SbeBM4WXHP3hkugHsKM_lI_IiS6fzJq8BeMsICpYC1arzwVwj-_S687S4N-aFGKeTCVtleHLdeu5TzUlFCcIgPB8-WI4DH7-BTH_hR55DDQnFbGZ8k0fBocwqzGCVay9Qr4mvRbKoKwgTDWi25Z0dehuW3MFklF5-ewaXNI2bTZWQle-kn2kBWt4hT7291NsFWx9TvVo_S_4gpj5jHdEUrjXmlfcmhgBwqhDeaM-gscEz6Wxfe1g"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-screen-md mx-auto px-container-margin flex flex-col justify-center items-center py-xl">
+<!-- Hero Section -->
+<div class="text-center mb-xl">
+<div class="inline-flex items-center gap-xs px-md py-xs bg-secondary-container/20 rounded-full mb-md">
+<span class="flex h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-caption font-bold text-secondary uppercase tracking-widest">Live Sessions</span>
+</div>
+<h1 class="font-h1 text-h1 text-primary mb-sm">Enter Quiz Code</h1>
+<p class="font-body-md text-on-surface-variant max-w-[320px] mx-auto">
+                Join your classmates in real-time. Enter the 6-digit code provided by your tutor to start.
+            </p>
+</div>
+<!-- Join Form Section -->
+<div class="w-full max-w-[400px] flex flex-col gap-lg items-center">
+<div class="w-full relative group">
+<input class="w-full h-20 text-center text-[40px] font-h1 tracking-[0.2em] bg-white border-none rounded-xl shadow-[0_4px_12px_rgba(20,71,76,0.05)] focus:ring-4 focus:ring-secondary/20 transition-all placeholder:text-slate-200 placeholder:tracking-normal" maxlength="7" placeholder="000 000" type="text"/>
+<div class="absolute inset-x-0 -bottom-1 h-1 bg-gradient-to-r from-secondary to-secondary-fixed-dim rounded-b-xl opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
+</div>
+<button class="w-full h-14 bg-gradient-to-r from-teal-600 to-blue-500 text-on-primary font-h3 rounded-full active-pill active:scale-[0.98] transition-all flex items-center justify-center gap-sm">
+<span>Join Game</span>
+<span class="material-symbols-outlined" data-icon="rocket_launch" data-weight="fill">rocket_launch</span>
+</button>
+<div class="flex items-center gap-sm mt-md">
+<div class="h-px w-8 bg-outline-variant"></div>
+<span class="text-caption text-on-surface-variant font-medium">OR SCAN QR</span>
+<div class="h-px w-8 bg-outline-variant"></div>
+</div>
+<button class="flex items-center gap-base text-secondary font-label-md hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span>Open QR Camera</span>
+</button>
+</div>
+<!-- Recent Sessions (Visual Interest / Empty State Variant) -->
+<section class="mt-xl w-full">
+<h2 class="font-h3 text-h3 text-primary mb-md text-center">Recent Sessions</h2>
+<div class="grid grid-cols-1 gap-md">
+<div class="p-md bg-white rounded-xl shadow-[0_4px_12px_rgba(20,71,76,0.05)] border-b-[3px] border-secondary/10 flex items-center justify-between hover:border-secondary/30 transition-all cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Advanced Biology L3</p>
+<p class="text-caption text-on-surface-variant">2 hours ago • ID: 449-102</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Hidden on transaction-focused screens usually, but per JSON we show it for top-level navigation feel) -->
+<!-- Determined active tab: "Live" since this is a Live Quiz join screen -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_12px_rgba(20,71,76,0.05)]">
+<div class="flex justify-around items-center px-4 pb-safe h-16 w-full max-w-screen-md mx-auto">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-300 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Tutor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Spacer for Bottom Nav -->
+<div class="h-20 w-full"></div>
+</body></html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RéviseAI Live - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "on-secondary-container": "#00566a",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#47d6ff",
+                      "tertiary": "#00312c",
+                      "on-primary-fixed-variant": "#1c4d52",
+                      "inverse-on-surface": "#eaf1ff",
+                      "background": "#f8f9ff",
+                      "surface-container-high": "#dce9ff",
+                      "primary-fixed": "#bbebf1",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#002023",
+                      "on-tertiary-fixed": "#00201d",
+                      "outline": "#707979",
+                      "on-primary-container": "#85b4ba",
+                      "surface-tint": "#37656b",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#eff4ff",
+                      "inverse-surface": "#213145",
+                      "tertiary-fixed": "#61f9e9",
+                      "on-surface-variant": "#404849",
+                      "secondary": "#00677f",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#0b1c30",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#cbdbf5",
+                      "secondary-fixed": "#b6ebff",
+                      "on-tertiary-fixed-variant": "#005049",
+                      "on-background": "#0b1c30",
+                      "on-secondary-fixed-variant": "#004e60",
+                      "tertiary-fixed-dim": "#3adccc",
+                      "on-secondary-fixed": "#001f28",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary-container": "#00c1b2",
+                      "surface": "#f8f9ff",
+                      "outline-variant": "#c0c8c9",
+                      "primary-container": "#14474c",
+                      "surface-container": "#e5eeff",
+                      "primary": "#003034",
+                      "inverse-primary": "#9fcfd4",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary-container": "#00d2ff",
+                      "tertiary-container": "#004943",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#9fcfd4",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-lowest": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "xl": "32px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "md": "16px",
+                      "container-margin": "20px"
+              },
+              "fontFamily": {
+                      "h2": ["Lexend"],
+                      "h1": ["Lexend"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "caption": ["Inter"],
+                      "h3": ["Lexend"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-mesh {
+            background-color: #f8f9ff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 210, 255, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(20, 71, 76, 0.05) 0px, transparent 50%);
+        }
+        .answer-card-border {
+            border-bottom: 3px solid rgba(20, 71, 76, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-mesh font-body-md text-on-surface selection:bg-secondary-container selection:text-on-secondary-container min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md">
+<div class="flex justify-between items-center px-5 h-16 w-full max-w-screen-md mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User profile picture" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a smiling young male student against a neutral studio background. The lighting is bright and high-key, reflecting a modern light-mode educational platform aesthetic. The photo is crisp with soft bokeh, maintaining a premium and welcoming tone suitable for a high-end educational user interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSPV1ua0S9jxsmTeHWiuH7bmjyu3NJj_rWjvFi2mWk1WBAXEVg6IspiWk9BZQh2XSaBvOQb9rfgrzuDO5MWgKvc9GoX2ejmcfsW-AYi8vK1sV_yQMUAZ3CKVUSnFQW1UFWU8gPmXs4rEfgaArsO1VrbfG61_TPbyTDT5pYZTi5Wwp5281Qk5Ei4cDFDFM1TscCqkZi7-VmTOkOqVZvhJYXk0y3sW01m17_sQh9uZloURmqkOygGMLygSfPnCbkApRm0iZWoIEQQmw"/>
+</div>
+</div>
+<div class="font-h2 text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary-container">
+                RévisAI Live
+            </div>
+<button class="w-10 h-10 flex items-center justify-center text-slate-600 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-screen-md mx-auto px-container-margin pt-lg pb-32 space-y-xl">
+<!-- Greeting Section -->
+<section class="space-y-xs">
+<h1 class="font-h1 text-h1 text-on-background">Hello, Alex!</h1>
+<p class="font-body-md text-on-surface-variant flex items-center gap-2">
+                Ready to crush your study goals today? 
+                <span class="inline-flex items-center gap-1 bg-secondary-container/20 text-on-secondary-container px-2 py-0.5 rounded-full font-label-md text-xs">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+                    Live Now
+                </span>
+</p>
+</section>
+<!-- Main Actions Bento Grid -->
+<section class="grid grid-cols-2 gap-md">
+<!-- Join a Quiz Card (Featured) -->
+<button class="col-span-2 group relative overflow-hidden bg-gradient-to-br from-secondary to-primary-container p-lg rounded-xl text-white text-left shadow-[0_8px_16px_rgba(20,71,76,0.1)] active:scale-[0.98] transition-all duration-200">
+<div class="relative z-10 space-y-base">
+<span class="material-symbols-outlined text-4xl opacity-90" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div>
+<h3 class="font-h3 text-h3">Join a Quiz</h3>
+<p class="text-white/80 font-body-md">Jump into a live competition session.</p>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[120px]" data-icon="sensors">sensors</span>
+</div>
+</button>
+<!-- Create a Quiz Card -->
+<button class="bg-white p-lg rounded-xl text-left shadow-[0_4px_12px_rgba(20,71,76,0.05)] border-b-[3px] border-slate-100 hover:border-secondary transition-all active:scale-[0.97]">
+<div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary mb-md">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</div>
+<h4 class="font-label-md text-on-surface">Create a Quiz</h4>
+<p class="text-caption text-on-surface-variant mt-xs">Start a new study session</p>
+</button>
+<!-- My Courses Card -->
+<button class="bg-white p-lg rounded-xl text-left shadow-[0_4px_12px_rgba(20,71,76,0.05)] border-b-[3px] border-slate-100 hover:border-secondary transition-all active:scale-[0.97]">
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center text-primary-container mb-md">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+</div>
+<h4 class="font-label-md text-on-surface">My Courses</h4>
+<p class="text-caption text-on-surface-variant mt-xs">Access your materials</p>
+</button>
+</section>
+<!-- Course Progress List -->
+<section class="space-y-lg">
+<div class="flex justify-between items-center">
+<h2 class="font-h2 text-h2 text-on-background">Recent Courses</h2>
+<a class="text-secondary font-label-md text-sm hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-md">
+<!-- Course Item 1 -->
+<div class="bg-white p-md rounded-xl flex items-center gap-md shadow-[0_2px_8px_rgba(20,71,76,0.04)] border border-slate-50">
+<div class="w-16 h-16 rounded-lg bg-slate-100 overflow-hidden flex-shrink-0">
+<img alt="Physics course" class="w-full h-full object-cover" data-alt="A futuristic digital illustration representing Quantum Physics with glowing atomic structures and energy waves. The style is modern, using a color palette of deep teal and electric blue that aligns with the premium educational app aesthetic. Lighting is cinematic and focused, suggesting deep scientific inquiry and advanced learning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUS49m4uifqrZBM2Mil-qaRrzl1ImDDXbEA9vnAuUaXH1tUScewnW4wdJOOoQzh5fz0Nvr309jVyqa09DwfMJUBrnz9lJAB5r4dxBBzgAq6utSabYDyzgajj1chirX62wtE3AXkRFlxPqtLrGHBTpWZf_7cKM6LmBJkbnkMoCMPISKPNI10U-FYveoWhDWOH2mFEt0tMsz8ButVHevZjv3AyK2aAO7cCthg_syqsVLSc8zxup_ywvxMBMlyADBtweHkpRLilph1as"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-label-md text-on-surface truncate">Advanced Quantum Mechanics</h4>
+<div class="mt-2 flex items-center gap-base">
+<div class="flex-grow bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-secondary to-primary-container h-full rounded-full w-[65%]"></div>
+</div>
+<span class="text-caption text-on-surface-variant whitespace-nowrap">65%</span>
+</div>
+</div>
+</div>
+<!-- Course Item 2 -->
+<div class="bg-white p-md rounded-xl flex items-center gap-md shadow-[0_2px_8px_rgba(20,71,76,0.04)] border border-slate-50">
+<div class="w-16 h-16 rounded-lg bg-slate-100 overflow-hidden flex-shrink-0">
+<img alt="Biology course" class="w-full h-full object-cover" data-alt="A high-definition macro photograph showing the intricate structure of a leaf's veins, back-lit to highlight the vibrant green cellular patterns. The mood is clean, fresh, and educational, emphasizing natural biology through a modern lens. The lighting is soft and natural, fitting seamlessly into a high-end, light-mode educational user interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpzli13PAg38kDTLbBaWnSs_04-zLqRNlf7SSEsJPUR4K20rb4I6ops__qA2Y-hyZSeWdIye0b71hvbAf6AA1MBY94Z8GsN_7_di9IbaxpBGxPspzKc2mPkeWA4rcNsXTV7kHvOLNvHZ2BTqT_cxXTCYpmFiYIpFMVzu1q2BNfIdjGa0cHxD8h14lA2VMxDI6ggU1fThyI3dlDTq5pe5hL4G89VzbwxlJ-iNjC7ozGkodxaPpB35moH7gpbfQ313WEeM3tu4ul40k"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-label-md text-on-surface truncate">Cellular Biology 101</h4>
+<div class="mt-2 flex items-center gap-base">
+<div class="flex-grow bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-secondary to-primary-container h-full rounded-full w-[88%]"></div>
+</div>
+<span class="text-caption text-on-surface-variant whitespace-nowrap">88%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="bg-primary-container text-white p-lg rounded-2xl flex justify-around items-center">
+<div class="text-center">
+<p class="text-white/70 text-caption uppercase tracking-widest font-bold">Streak</p>
+<div class="flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-orange-400" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<p class="text-h2 font-h2">12</p>
+</div>
+</div>
+<div class="w-px h-10 bg-white/10"></div>
+<div class="text-center">
+<p class="text-white/70 text-caption uppercase tracking-widest font-bold">XP Points</p>
+<div class="flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-yellow-400" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<p class="text-h2 font-h2">2.4k</p>
+</div>
+</div>
+<div class="w-px h-10 bg-white/10"></div>
+<div class="text-center">
+<p class="text-white/70 text-caption uppercase tracking-widest font-bold">Rank</p>
+<div class="flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-teal-300" data-icon="emoji_events" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+<p class="text-h2 font-h2">#4</p>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB for Quick Upload -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-gradient-to-tr from-secondary to-secondary-container text-white rounded-full shadow-[0_8px_24px_rgba(0,103,127,0.3)] flex items-center justify-center z-50 active:scale-95 transition-transform hover:shadow-[0_12px_28px_rgba(0,103,127,0.4)]">
+<span class="material-symbols-outlined text-3xl" data-icon="upload_file">upload_file</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_12px_rgba(20,71,76,0.05)]">
+<div class="flex justify-around items-center px-4 pb-safe h-16 w-full max-w-screen-md mx-auto">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-300 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1 font-lexend text-[10px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span>Home</span>
+</a>
+<!-- Library -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-all duration-200 font-lexend text-[10px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Library</span>
+</a>
+<!-- Live -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-all duration-200 font-lexend text-[10px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span>Live</span>
+</a>
+<!-- Tutor -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-all duration-200 font-lexend text-[10px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span>Tutor</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-all duration-200 font-lexend text-[10px] font-medium tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

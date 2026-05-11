@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#00566a",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#47d6ff",
+                    "tertiary": "#00312c",
+                    "on-primary-fixed-variant": "#1c4d52",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "primary-fixed": "#bbebf1",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#002023",
+                    "on-tertiary-fixed": "#00201d",
+                    "outline": "#707979",
+                    "on-primary-container": "#85b4ba",
+                    "surface-tint": "#37656b",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#eff4ff",
+                    "inverse-surface": "#213145",
+                    "tertiary-fixed": "#61f9e9",
+                    "on-surface-variant": "#404849",
+                    "secondary": "#00677f",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-fixed": "#b6ebff",
+                    "on-tertiary-fixed-variant": "#005049",
+                    "on-background": "#0b1c30",
+                    "on-secondary-fixed-variant": "#004e60",
+                    "tertiary-fixed-dim": "#3adccc",
+                    "on-secondary-fixed": "#001f28",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-container": "#00c1b2",
+                    "surface": "#f8f9ff",
+                    "outline-variant": "#c0c8c9",
+                    "primary-container": "#14474c",
+                    "surface-container": "#e5eeff",
+                    "primary": "#003034",
+                    "inverse-primary": "#9fcfd4",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-container": "#00d2ff",
+                    "tertiary-container": "#004943",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#9fcfd4",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "h2": ["Lexend"],
+                    "h1": ["Lexend"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "h3": ["Lexend"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .splash-gradient {
+            background: radial-gradient(circle at top left, #14474c 0%, #003034 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-primary overflow-hidden h-screen w-full flex items-center justify-center font-body-md splash-gradient">
+<!-- Splash Container -->
+<div class="relative w-full h-full flex flex-col items-center justify-center p-container-margin">
+<!-- Background Decorative Elements -->
+<div class="absolute top-[-10%] right-[-10%] w-[400px] h-[400px] bg-secondary-container/10 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[300px] h-[300px] bg-on-tertiary-container/5 rounded-full blur-[80px]"></div>
+<!-- Central Branding Cluster -->
+<div class="flex flex-col items-center z-10 text-center">
+<!-- Brand Logo -->
+<div class="mb-xl relative group">
+<div class="absolute -inset-4 bg-secondary-container/20 rounded-full blur-xl group-hover:bg-secondary-container/30 transition-all duration-700"></div>
+<div class="relative w-32 h-32 md:w-40 md:h-40 rounded-[2.5rem] overflow-hidden shadow-2xl ring-4 ring-white/10">
+<img class="w-full h-full object-cover" data-alt="A sophisticated and minimalist app logo for RéviseAI Live, featuring a stylized, glowing geometric brain icon integrated with a vibrant pulse wave. The design uses a professional palette of deep forest green and electric teal, set against a clean, frosted glass background texture. The aesthetic is modern, intelligent, and energetic, conveying high-end educational technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA14DIVT9juI9tfKJ7DBc2LTkLbzx1oXAR5cz6XQFOrQvKJKuudf3vwlrNzGsDCft_gF5ySYG0sTFCvZvv_JEm0Tev9wpynvO9kFjy9367SRM3mZ3EyhDHdkqoe8LcTJ_Gttrk4RroM9Ew9NeQVyG_IWDxAwAUTigtztbu6cwK7YAh8wnr4ThdP10Q3qjJU9rD3c135kcWdbqpcecpPCQDkcbOtyt60yBwD09OHoqzih-LGJFCenV1S-ACQZ54ocVv3cgX_3VpACXE"/>
+</div>
+</div>
+<!-- Brand Name -->
+<h1 class="font-h1 text-h1 text-on-primary tracking-tighter mb-xs">
+                RéviseAI Live
+            </h1>
+<!-- Tagline -->
+<p class="font-body-lg text-body-lg text-on-primary-container tracking-wide max-w-[280px]">
+                The future of interactive learning is live.
+            </p>
+</div>
+<!-- Footer / Progress Indicator Area -->
+<div class="absolute bottom-xl flex flex-col items-center gap-md">
+<!-- Loading Indicator -->
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-container/60 animate-pulse delay-75"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-container/30 animate-pulse delay-150"></div>
+</div>
+<!-- Bottom Label -->
+<div class="glass-effect px-md py-sm rounded-full">
+<span class="font-caption text-caption text-secondary-fixed uppercase tracking-widest flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="security" data-weight="fill" style="font-variation-settings: 'FILL' 1;">security</span>
+                    Secure AI Environment
+                </span>
+</div>
+</div>
+<!-- Visual Texture Overlay -->
+<div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: radial-gradient(#ffffff 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
+</div>
+</body></html>

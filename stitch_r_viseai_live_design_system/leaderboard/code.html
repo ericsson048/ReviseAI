@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>RéviseAI Live - Leaderboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#00566a",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#47d6ff",
+                    "tertiary": "#00312c",
+                    "on-primary-fixed-variant": "#1c4d52",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "primary-fixed": "#bbebf1",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#002023",
+                    "on-tertiary-fixed": "#00201d",
+                    "outline": "#707979",
+                    "on-primary-container": "#85b4ba",
+                    "surface-tint": "#37656b",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#eff4ff",
+                    "inverse-surface": "#213145",
+                    "tertiary-fixed": "#61f9e9",
+                    "on-surface-variant": "#404849",
+                    "secondary": "#00677f",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#0b1c30",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-fixed": "#b6ebff",
+                    "on-tertiary-fixed-variant": "#005049",
+                    "on-background": "#0b1c30",
+                    "on-secondary-fixed-variant": "#004e60",
+                    "tertiary-fixed-dim": "#3adccc",
+                    "on-secondary-fixed": "#001f28",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-container": "#00c1b2",
+                    "surface": "#f8f9ff",
+                    "outline-variant": "#c0c8c9",
+                    "primary-container": "#14474c",
+                    "surface-container": "#e5eeff",
+                    "primary": "#003034",
+                    "inverse-primary": "#9fcfd4",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-container": "#00d2ff",
+                    "tertiary-container": "#004943",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#9fcfd4",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "h2": ["Lexend"],
+                    "h1": ["Lexend"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "h3": ["Lexend"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .podium-gradient-1 { background: linear-gradient(180deg, #FFD700 0%, #FFA500 100%); }
+        .podium-gradient-2 { background: linear-gradient(180deg, #E0E0E0 0%, #BDBDBD 100%); }
+        .podium-gradient-3 { background: linear-gradient(180deg, #CD7F32 0%, #A0522D 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+<div class="flex justify-between items-center px-5 h-16 w-full max-w-screen-md mx-auto">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A high-quality 3D rendered avatar of a student with friendly features, set against a clean studio background. The style is modern and soft-minimalist, using a sophisticated color palette of teal and soft blues to match a premium educational app aesthetic. Bright, high-key lighting enhances the crisp details and inviting personality of the character." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI4ufpa_6Glm03qYK8aiFb_sl8Pi5MpMNRag_Cs0u48MywHltuNvkzp-ifw_pu7mG0vEtwZOHYtU7BQaGkyZuyITFAn_DcMqg0aqJ1tbIBoleeOPTpakhOKEbm8ahyHqn6NZ2Y5LyjA_iUQJOnnfoTMjqj8Of2AdHHv-u-fNzyPI9yo8aB4GtviRtDRI9OrXh_AK2O8mxUB9Nf_4JviPbq2pPaC7z2wnN2ux1UhNIn4GObPRfO77Q3d5YdpL2lnntLA4F8GPbjXo4"/>
+</div>
+<h1 class="font-lexend text-lg font-semibold text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-blue-500">RéviseAI Live</h1>
+<button class="text-teal-900 dark:text-teal-50 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-screen-md mx-auto px-container-margin pt-lg">
+<!-- Live Status Indicator -->
+<div class="flex items-center justify-center mb-xl">
+<div class="flex items-center gap-base bg-white px-md py-xs rounded-full shadow-[0_2px_8px_rgba(20,71,76,0.05)] border border-slate-100">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</span>
+<span class="font-h2 text-caption uppercase tracking-widest text-secondary">Live Leaderboard</span>
+</div>
+</div>
+<!-- Special Podium Design -->
+<div class="relative flex items-end justify-center gap-md h-64 mb-xl mt-8">
+<!-- 2nd Place -->
+<div class="flex flex-col items-center flex-1">
+<div class="relative mb-sm">
+<div class="w-16 h-16 rounded-full border-4 border-slate-300 p-0.5 overflow-hidden">
+<img class="w-full h-full rounded-full bg-slate-100" data-alt="A stylized portrait of a secondary school student with a focused and competitive expression. The digital art style is clean and contemporary, utilizing a palette of soft grays and muted teals to represent a second-place achievement in a high-stakes academic competition. The lighting is soft and directional, highlighting the character's determination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwdx483Bcv2s0CF-4Da37xtwgVdgZIsezn2_W7L6l2rF7XrA3Uk10c0Mx3IjNwlMPysIcZYS4DSN9JoNYfS9xySNpavcmIhazSLdLmqAw7vCwogsTguOKO_5aZdDvSHwySQmi5B1QQ0Zk4gM9wl9TpXRwM_1LWEW4d6NgEifjtQPGwFNZMlCGb9mhscXaH6Cveak-FG9FcS_Tb596Qa0kCYM7dptMNfB_PQ6acHoH1Am7vWD57PcZvveExliQTk7HVKGtbrj509Uo"/>
+</div>
+<div class="absolute -bottom-2 -right-1 bg-slate-400 text-white w-6 h-6 rounded-full flex items-center justify-center text-caption font-bold shadow-md">2</div>
+</div>
+<div class="w-full h-24 podium-gradient-2 rounded-t-2xl shadow-lg flex flex-col items-center pt-md">
+<span class="font-h3 text-white text-sm">Elena</span>
+<span class="text-caption text-white/90 font-bold">12,450</span>
+</div>
+</div>
+<!-- 1st Place -->
+<div class="flex flex-col items-center flex-1 -mb-4">
+<div class="relative mb-sm">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2">
+<span class="material-symbols-outlined text-yellow-500 scale-150" data-icon="workspace_premium" data-weight="fill" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="w-20 h-20 rounded-full border-4 border-yellow-400 p-0.5 overflow-hidden">
+<img class="w-full h-full rounded-full bg-slate-100" data-alt="A vibrant digital illustration of a cheerful top-performing student winner. The character exudes success and intelligence, framed by a golden glow and set against a bright, airy background. The art style is premium and soft-minimalist, with a focus on vibrant turquoise and gold accents that communicate a high-energy, celebratory educational atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGsPSgOE-rmxbeVooLRpzrCvtZV9hzMuo9MoQDI7M7K56gnUTri3_MXob_RF97pH0I3Wf9M55xK26b8lFIVRuG6Z7PPBM27vJXpBuPFPR_88jrE-Bj_autpzTgvu3rHp1g1KjhvYx92ouadX-nRKRfQfgq7xQxD2CoZ_26HA-NfQ7pffEo34uLQjwJWqOueDGp_i8FC_ZsTAjsqO041ambDhMw-l8YdZGv0X7LkFQ1SLp7oP8HgSqRjIY3TO5wqR7JrG0lTVrvC9c"/>
+</div>
+<div class="absolute -bottom-2 -right-1 bg-yellow-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-label-md font-bold shadow-lg border-2 border-white">1</div>
+</div>
+<div class="w-full h-32 podium-gradient-1 rounded-t-2xl shadow-xl flex flex-col items-center pt-md">
+<span class="font-h3 text-white">Lucas</span>
+<span class="text-caption text-white font-extrabold uppercase">14,820 pts</span>
+</div>
+</div>
+<!-- 3rd Place -->
+<div class="flex flex-col items-center flex-1">
+<div class="relative mb-sm">
+<div class="w-16 h-16 rounded-full border-4 border-amber-600/50 p-0.5 overflow-hidden">
+<img class="w-full h-full rounded-full bg-slate-100" data-alt="A digital character portrait of a student looking pleasantly surprised and happy. The visual style follows the soft-minimalist design system of the app, using warm bronze and earth-tone accents to signify a third-place ranking. The lighting is diffused and professional, creating a welcoming and encouraging aesthetic within the premium educational interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQY0Qg2h8IODHAOu91wbOTK4Gum9dNlgSViq9jQzBzV669c1BFbZdBrbKvJlXay4i_C9g8Tp6pNZakZ41jj38HW4l4XZQRMX_xnu2C0shkSgIpCaoVgLihIsVP0wgFAeUzC6XSi6JQR--_JQ-sigpbBObluXRgauQD-EImsPio9WQz0xCLwpH6RCeSW-UO_jYTc_IZW3rFJpadF4uGRC1yzM_TicbFJG6W71xu7x598mToFSlKmO5HgJ9aEGokglouOaaZkCLm5hM"/>
+</div>
+<div class="absolute -bottom-2 -right-1 bg-amber-700 text-white w-6 h-6 rounded-full flex items-center justify-center text-caption font-bold shadow-md">3</div>
+</div>
+<div class="w-full h-20 podium-gradient-3 rounded-t-2xl shadow-lg flex flex-col items-center pt-md">
+<span class="font-h3 text-white text-sm">Amara</span>
+<span class="text-caption text-white/90 font-bold">11,900</span>
+</div>
+</div>
+</div>
+<!-- Player List -->
+<div class="space-y-md">
+<!-- Current User Row (Highlighted) -->
+<div class="flex items-center gap-md p-md bg-white border-2 border-primary-container rounded-xl shadow-[0_4px_12px_rgba(20,71,76,0.08)]">
+<div class="font-h2 text-primary-container w-8 text-center">14</div>
+<div class="w-12 h-12 rounded-full bg-primary-fixed border border-primary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div class="flex-1">
+<h4 class="font-h3 text-body-md text-primary">You (Alex)</h4>
+<p class="text-caption text-on-surface-variant">4 Streak 🔥</p>
+</div>
+<div class="text-right">
+<span class="font-h2 text-body-lg text-primary-container">8,420</span>
+</div>
+</div>
+<!-- Scrollable Others -->
+<div class="space-y-sm">
+<!-- Row 4 -->
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-[0_2px_8px_rgba(20,71,76,0.05)] border border-slate-50">
+<div class="font-h3 text-slate-400 w-8 text-center">4</div>
+<div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden">
+<img class="w-full h-full" data-alt="A small, circular avatar of a student participant, presented in a clean, high-end digital illustration style. The character has a bright expression, rendered with soft lighting and a palette that complements the app's sophisticated turquoise and white theme. The background is a simple, high-key studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxKL8e3klzXWdjkN4Vnfr8cxVwYC-CamDYesDtfFXr38GJXZkO9u2-iXFRo8F7MKzE0K9LbXruzzXr6Rp_B_D0kgS9U8bWvgEayOjSLW8aTSqFAz1WsrvBBDQ7NtJi-HX8NXXZ00rrukgaf0sV2_siMtuEbaa9UmoBnLagyNfBzD-cp75ke-PPXb55JtUMzAL65uAyj2qvpfK9UhOCDs-P2I_-TcSu2WEBNRXYmQvnsFylc8eV6I8Db8zrbelHcDYSpNkJG6HZilA"/>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-on-surface">Jordan M.</h4>
+</div>
+<div class="text-right">
+<span class="font-h3 text-body-md text-on-surface">10,550</span>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-[0_2px_8px_rgba(20,71,76,0.05)] border border-slate-50">
+<div class="font-h3 text-slate-400 w-8 text-center">5</div>
+<div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden">
+<img class="w-full h-full" data-alt="A high-quality 3D avatar icon of a diverse student in a neutral pose. The design emphasizes clarity and professional aesthetics, using soft textures and a modern lighting setup. The color scheme features light blues and teals, perfectly aligning with the sophisticated gamification style of the learning platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1Ntgh-GIQNvkpsTqaN7pnA8ufg47RZ7BzzyIRM7Y6CXwGKWYcS1Yo44CxXpSrxbZaRSjwheFTlUtgUbh1ymvIv1pg78i1F7O63S7NP85r9sNE5vdt1cbYkRCcyXjD-Zi_jVg3TAO4ifa3KlUApKccI_xGMckicoaPKbaGq8M6rFvDchhfQt6ohQL12YfyK_EjrX8I78Xi6Tm_g6LYILE0VlrRO31El6IXGbTGX8naYRdJK9M7N0ZnhuILelelm3VzRlsD8AwH9Eg"/>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-on-surface">Sarah K.</h4>
+</div>
+<div class="text-right">
+<span class="font-h3 text-body-md text-on-surface">9,810</span>
+</div>
+</div>
+<!-- Row 6 -->
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-[0_2px_8px_rgba(20,71,76,0.05)] border border-slate-50">
+<div class="font-h3 text-slate-400 w-8 text-center">6</div>
+<div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden">
+<img class="w-full h-full" data-alt="A digitally rendered portrait icon of a student with a calm and intellectual look. The style is soft-minimalist with crisp edges and soft shadows, using a sophisticated palette of deep teals and off-whites. The character's face is illuminated by bright, clean studio lighting to maintain a premium feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6SihWchvZSILvAopW67vzv3XhuuRQSoDeATHMAVZV-kYp6SzE9ozgIwBMr2nZvhqid6wtC0ZpHHrk6hIp8FYqFx7WMG0F7ClNI1bdA5gI2royweijk5XOmu3DT40RxNOcJIz0ynHch0yRe1c5asWJZO3LWQXsYOv-M8QcdV2LiUEutjGj51OSgJgp8byOzbfXk3TyUKZkku1D48E61yqfpyBQ7exfhlGBAHslLB_myLGqtL5pB7zwll3CfS81joX7FYiTW4FKF8Q"/>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-on-surface">Chen Wei</h4>
+</div>
+<div class="text-right">
+<span class="font-h3 text-body-md text-on-surface">9,400</span>
+</div>
+</div>
+<!-- Row 7 -->
+<div class="flex items-center gap-md p-md bg-white rounded-xl shadow-[0_2px_8px_rgba(20,71,76,0.05)] border border-slate-50">
+<div class="font-h3 text-slate-400 w-8 text-center">7</div>
+<div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden">
+<img class="w-full h-full" data-alt="A modern and clean digital avatar representing an engaged student learner. The artwork utilizes the brand's primary teal and secondary blue colors within a high-key lighting environment. The soft-minimalist aesthetic ensures the avatar is both friendly and professional, fitting seamlessly into a top-tier educational user interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxopghgfg03L8j2Mx4RINaSNvfVRcml2fu1tP2GrKgumRbCpqqrJfSnk5BcTdx9lzla7vXSfQr9x4fzaAyWBB0wm5W_naNzTeHyztA46Z39EPIQi91Wig3To5FU6uGejRp_9CaWKmyuD0OICTtMbGYkapVWAi_0rqlXCTSBLF3r-BUrlojIcsx1NguAj0HpevqvbXf3xCRprb4PSI3Rrxy7DfBBmhy3JhaCBVUmgOcMgoreh-7vUQoiYHhD48hZPVMvx1ocCjBIxI"/>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-on-surface">Omar S.</h4>
+</div>
+<div class="text-right">
+<span class="font-h3 text-body-md text-on-surface">9,220</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-xl flex justify-center pb-xl">
+<button class="bg-gradient-to-r from-teal-600 to-secondary px-xl py-md rounded-full text-white font-h3 shadow-lg hover:scale-[1.02] active:scale-95 transition-all">
+                Share My Rank
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 border-t border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0_-4px_12px_rgba(20,71,76,0.05)]">
+<div class="flex justify-around items-center px-4 pb-safe h-16 w-full max-w-screen-md mx-auto">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-teal-600 dark:text-teal-300 bg-teal-50/50 dark:bg-teal-900/20 rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="sensors" data-weight="fill" style="font-variation-settings: 'FILL' 1;">sensors</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Tutor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-teal-500 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-lexend text-[10px] font-medium tracking-wide">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

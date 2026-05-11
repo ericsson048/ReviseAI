@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-lexend { font-family: 'Lexend', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#00566a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#47d6ff",
+                        "tertiary": "#00312c",
+                        "on-primary-fixed-variant": "#1c4d52",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed": "#bbebf1",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#002023",
+                        "on-tertiary-fixed": "#00201d",
+                        "outline": "#707979",
+                        "on-primary-container": "#85b4ba",
+                        "surface-tint": "#37656b",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed": "#61f9e9",
+                        "on-surface-variant": "#404849",
+                        "secondary": "#00677f",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#0b1c30",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#b6ebff",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004e60",
+                        "tertiary-fixed-dim": "#3adccc",
+                        "on-secondary-fixed": "#001f28",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#00c1b2",
+                        "surface": "#f8f9ff",
+                        "outline-variant": "#c0c8c9",
+                        "primary-container": "#14474c",
+                        "surface-container": "#e5eeff",
+                        "primary": "#003034",
+                        "inverse-primary": "#9fcfd4",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-container": "#00d2ff",
+                        "tertiary-container": "#004943",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#9fcfd4",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Lexend"],
+                        "h1": ["Lexend"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "caption": ["Inter"],
+                        "h3": ["Lexend"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-xl">
+<!-- TopAppBar Section -->
+<header class="sticky top-0 w-full z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+<div class="flex justify-between items-center px-5 h-16 w-full max-w-screen-md mx-auto">
+<div class="flex items-center gap-sm">
+<button class="p-base hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-blue-500 font-lexend">RéviseAI Live</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden ring-2 ring-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a friendly male educator against a clean, minimalist blue background. The lighting is soft and even, emphasizing a welcoming and sophisticated atmosphere. The image is high-resolution, capturing detailed textures and a modern, academic aesthetic consistent with a premium educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9xUShG6Bh_dtuOEXJAxt-fZv5-GQlws1i2tYdr9GZs3UCQmKKzNQBIz8j7z9TsRRgfjLFVeR7VnJ1lyunTWYFmRo23Rmy3JbV5T3F7-W-Q9nFkhAbFcIRbRGZCek0HW8aPJTiRwS82K2DdgRQ_N25TClga1cSKlmCqPNzd0klno8F7oWY0zhri_etFybZcmCMAw1LqGtMHNBmYfw_Soad3szUFNKfu3PYHW9tuVMzy1EfsUewboyo1KUkD_tXHUAQC9GgyqIYsM4"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-screen-md mx-auto px-container-margin py-lg space-y-xl">
+<!-- Course Header Info -->
+<section class="space-y-sm">
+<div class="flex items-center gap-xs">
+<span class="flex items-center gap-1 px-3 py-1 bg-teal-50 dark:bg-teal-900/20 text-teal-600 rounded-full font-lexend text-caption">
+<span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                    Live Course
+                </span>
+<span class="text-caption text-outline">Biology 101</span>
+</div>
+<h2 class="font-h1 text-h1 text-on-surface">The Architecture of Cellular Life</h2>
+<div class="flex items-center gap-md pt-base">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container">
+<img class="w-full h-full rounded-full object-cover" data-alt="A vibrant avatar of a student looking upwards with curiosity, set against a soft pastel background. The lighting is bright and cheerful, reflecting an engaged learning environment. The visual style is modern, with a shallow depth of field focusing on the expressive face." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeUk5Rckl1L0Nl83vO1jROQvpvUkOQ3KKlzQEu2MOW-eb0Tqr8E4GD_nHAfUfammPWUJgGQNGBUzIe2ywZizKOG6ZK7ZBbHIjaDrqQXsJcKGi65dcsGC3-3XCErYCIcV0OhdlzxM27XdTOgIvB0CisQx09SPvqZR03eq5fxaeFdWI5TRITLILlNX-OeXlWkUXelMNuoO1ctbWVYAPOEz-Pa1nvlRqj69enYcqTCM6ELp6kQTb7QMC92PQuLAKCNnEFoUNP0i05V7U"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container">
+<img class="w-full h-full rounded-full object-cover" data-alt="A portrait of a young female student smiling warmly, illuminated by natural sunlight from a window. The setting is clean and academic, suggesting a positive educational experience. The color palette is rich and authentic, maintaining high visual quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyaZ-H4Jt_o9ByD3_3nJU3ZlGlmz7iDTtzr6loBHvzXO8X8_k91MNZSDN07tW3ADsmmNSCe50INkaEc5x_zil6BsTrte1bg5L7SyeAnM1b9XaqibOhNu1_g8TgMNbeqAkgWI4xg86HZJ60b3CDVLrerg-0Cq1eebjBvi7ZL5llZH6MFv9WvgsmkQH8FnyIcTGAN2OPzt-osVYH3doSVfVVimh7u68mnwUUajrFamOjt7QFdli7wIBdTK37_dRTypb4SM5SyBfN9dY"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container flex items-center justify-center text-caption font-bold text-on-secondary-container">
+                        +12
+                    </div>
+</div>
+<span class="text-caption text-outline">Actively synthesizing summary...</span>
+</div>
+</section>
+<!-- Course Detail Tabs -->
+<nav class="flex border-b border-surface-container overflow-x-auto no-scrollbar">
+<button class="px-lg py-sm font-label-md text-outline hover:text-primary transition-colors whitespace-nowrap">Overview</button>
+<button class="px-lg py-sm font-label-md text-primary border-b-2 border-primary whitespace-nowrap">Summary</button>
+<button class="px-lg py-sm font-label-md text-outline hover:text-primary transition-colors whitespace-nowrap">Transcript</button>
+<button class="px-lg py-sm font-label-md text-outline hover:text-primary transition-colors whitespace-nowrap">Resources</button>
+</nav>
+<!-- Summary Content - AI Generated Shell -->
+<div class="space-y-lg">
+<!-- Bento Hero Summary Card -->
+<div class="bg-gradient-to-br from-primary-container to-tertiary-container p-lg rounded-xl shadow-[0_4px_12px_rgba(20,71,76,0.05)] text-on-primary">
+<div class="flex items-center gap-base mb-sm">
+<span class="material-symbols-outlined text-secondary-container" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-h3 text-h3">AI Executive Summary</h3>
+</div>
+<p class="font-body-md text-on-primary/90 leading-relaxed">
+                    This lecture explores the fundamental structural components of eukaryotic cells, emphasizing how the intricate arrangement of organelles facilitates complex metabolic processes. We decoded the "cellular blueprint," moving from the central nervous system of the cell—the nucleus—to the power-generating mitochondria.
+                </p>
+<div class="mt-lg grid grid-cols-2 gap-md">
+<div class="bg-white/10 backdrop-blur-sm p-sm rounded-lg border border-white/10">
+<span class="block text-caption text-white/70 uppercase tracking-widest">Complexity</span>
+<span class="text-h3 font-h3">Intermediate</span>
+</div>
+<div class="bg-white/10 backdrop-blur-sm p-sm rounded-lg border border-white/10">
+<span class="block text-caption text-white/70 uppercase tracking-widest">Duration</span>
+<span class="text-h3 font-h3">42 mins</span>
+</div>
+</div>
+</div>
+<!-- Key Points Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-h3 text-h3 text-primary flex items-center gap-base">
+<span class="material-symbols-outlined" data-icon="key">key</span>
+                        Key Points
+                    </h3>
+<span class="text-caption text-outline">5 Points identified</span>
+</div>
+<div class="space-y-md">
+<!-- Point 1 -->
+<div class="group bg-surface-container-lowest p-md rounded-xl shadow-[0_2px_8px_rgba(20,71,76,0.05)] border-b-4 border-surface-container hover:border-secondary-container transition-all">
+<div class="flex gap-md">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">1</span>
+<div class="space-y-xs">
+<h4 class="font-label-md text-on-surface">The Semi-Permeable Membrane</h4>
+<p class="font-body-md text-on-surface-variant">The cell membrane isn't just a container; it's a dynamic gatekeeper using protein channels to regulate the influx of nutrients and the expulsion of waste through active and passive transport.</p>
+</div>
+</div>
+</div>
+<!-- Point 2 -->
+<div class="group bg-surface-container-lowest p-md rounded-xl shadow-[0_2px_8px_rgba(20,71,76,0.05)] border-b-4 border-surface-container hover:border-secondary-container transition-all">
+<div class="flex gap-md">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">2</span>
+<div class="space-y-xs">
+<h4 class="font-label-md text-on-surface">Energy Synthesis (ATP)</h4>
+<p class="font-body-md text-on-surface-variant">Mitochondria utilize the Krebs cycle and electron transport chain to convert glucose into Adenosine Triphosphate, the universal energy currency of cellular work.</p>
+</div>
+</div>
+</div>
+<!-- Point 3 -->
+<div class="group bg-surface-container-lowest p-md rounded-xl shadow-[0_2px_8px_rgba(20,71,76,0.05)] border-b-4 border-surface-container hover:border-secondary-container transition-all">
+<div class="flex gap-md">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">3</span>
+<div class="space-y-xs">
+<h4 class="font-label-md text-on-surface">Genetic Orchestration</h4>
+<p class="font-body-md text-on-surface-variant">The nucleus houses DNA, acting as the master library. RNA acts as the specialized courier that carries instructions to the ribosomes for protein synthesis.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Definitions Visual Layout -->
+<section class="space-y-md">
+<h3 class="font-h3 text-h3 text-primary flex items-center gap-base">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                    Definitions
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Term 1 -->
+<div class="p-md rounded-xl bg-white border-2 border-surface-container hover:border-primary transition-colors">
+<span class="px-2 py-0.5 bg-secondary-container/20 text-secondary text-[10px] font-bold rounded uppercase tracking-wider">Concept</span>
+<h4 class="mt-base font-h3 text-primary">Organelle</h4>
+<p class="mt-xs text-body-md text-on-surface-variant">A specialized subunit within a cell that has a specific function, analogous to an organ in the human body.</p>
+</div>
+<!-- Term 2 -->
+<div class="p-md rounded-xl bg-white border-2 border-surface-container hover:border-primary transition-colors">
+<span class="px-2 py-0.5 bg-secondary-container/20 text-secondary text-[10px] font-bold rounded uppercase tracking-wider">Metabolism</span>
+<h4 class="mt-base font-h3 text-primary">Endocytosis</h4>
+<p class="mt-xs text-body-md text-on-surface-variant">A cellular process in which substances are brought into the cell by engulfing them in a vacuole of the cell membrane.</p>
+</div>
+</div>
+</section>
+<!-- Quiz Suggestion (Gamification Element) -->
+<div class="bg-surface-container-high p-lg rounded-2xl flex flex-col items-center text-center space-y-md">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="psychology">psychology</span>
+</div>
+<div class="space-y-xs">
+<h3 class="font-h3 text-h3 text-primary">Ready to test your knowledge?</h3>
+<p class="text-body-md text-on-surface-variant">Our AI generated a 5-question challenge based on these key points.</p>
+</div>
+<button class="w-full md:w-auto px-xl py-md bg-gradient-to-r from-teal-600 to-blue-500 text-white font-label-md rounded-full shadow-lg shadow-teal-500/20 active:scale-95 transition-transform">
+                    Start Flash Quiz
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Floating for focused action) -->
+<div class="fixed bottom-0 left-0 right-0 p-container-margin pointer-events-none">
+<div class="max-w-screen-md mx-auto flex justify-end">
+<button class="pointer-events-auto flex items-center gap-base px-lg py-md bg-primary text-white rounded-full shadow-xl hover:shadow-2xl transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+<span class="font-label-md">Export PDF Summary</span>
+</button>
+</div>
+</div>
+</body></html>

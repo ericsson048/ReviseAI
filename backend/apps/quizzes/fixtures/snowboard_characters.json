@@ -1,0 +1,46 @@
+[
+  {
+    "model": "quizzes.snowboardcharacter",
+    "pk": 1,
+    "fields": {
+      "key": "default-rider",
+      "name": "Rider Débutant",
+      "emoji": "🏂",
+      "xp_threshold": 0,
+      "is_default": true
+    }
+  },
+  {
+    "model": "quizzes.snowboardcharacter",
+    "pk": 2,
+    "fields": {
+      "key": "snow-fox",
+      "name": "Snow Fox",
+      "emoji": "🦊",
+      "xp_threshold": 500,
+      "is_default": false
+    }
+  },
+  {
+    "model": "quizzes.snowboardcharacter",
+    "pk": 3,
+    "fields": {
+      "key": "ice-eagle",
+      "name": "Ice Eagle",
+      "emoji": "🦅",
+      "xp_threshold": 1500,
+      "is_default": false
+    }
+  },
+  {
+    "model": "quizzes.snowboardcharacter",
+    "pk": 4,
+    "fields": {
+      "key": "blizzard-wolf",
+      "name": "Blizzard Wolf",
+      "emoji": "🐺",
+      "xp_threshold": 3000,
+      "is_default": false
+    }
+  }
+]

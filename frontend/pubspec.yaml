@@ -1,0 +1,40 @@
+name: reviseai_live
+description: RéviseAI Live Flutter mobile app.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  file_picker: ^8.1.7
+  http: ^1.2.2
+  sensors_plus: ^6.1.0
+  shared_preferences: ^2.3.3
+  audioplayers: ^6.0.0
+  connectivity_plus: ^6.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/r_viseai_live_logo.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/r_viseai_live_logo.png"
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/r_viseai_live_logo.png
+    - assets/audio/snowboard/
